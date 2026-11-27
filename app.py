@@ -55,40 +55,61 @@ st.caption("Data-driven insights for smarter supply chain decisions.")
 
 st.divider()
 
+
+
 # Dashboard metrics
 st.header("📊 Supply Chain Overview")
 
 total = len(df)
-risk = df["Late_delivery_risk"].mean() * 100
-safe = 100 - risk
+high_risk = int(df["Late_delivery_risk"].sum())
+safe_orders = total - high_risk
+risk = (high_risk / total) * 100
 
-c1, c2, c3 = st.columns(3)
+c1, c2, c3, c4 = st.columns(4)
 
 c1.metric("Total Orders", f"{total:,}")
-c2.metric("Late Delivery Risk", f"{risk:.2f}%")
-c3.metric("No Risk", f"{safe:.2f}%")
+c2.metric("High-Risk Orders", f"{high_risk:,}")
+c3.metric("Safe Orders", f"{safe_orders:,}")
+c4.metric("Late Delivery Risk", f"{risk:.2f}%")
+
+st.progress(risk / 100)
+
+st.divider()
+
+
+# Shipping Mode Analysis
+st.header("🚚 Shipping Mode Analysis")
+st.write("Compare late delivery risk across shipping methods.")
+
+shipping = (
+    df.groupby("Shipping Mode")["Late_delivery_risk"]
+    .mean().mul(100)
+    .sort_values(ascending=False)
+)
+
+st.bar_chart(shipping)
+
+st.subheader("Shipping Risk Details")
+st.dataframe(
+    shipping.rename("Late Delivery Risk (%)").round(2),
+    use_container_width=True
+)
 
 st.divider()
 
 # Regional analysis
 st.header("🌍 Regional Risk Analysis")
+st.write("Regions ranked by late delivery risk.")
 
 region = (
     df.groupby("Order Region")["Late_delivery_risk"]
-    .mean().mul(100).sort_values(ascending=False)
-)
-
-st.bar_chart(region)
-
-# Shipping analysis
-st.header("🚚 Shipping Mode Analysis")
-
-shipping = (
-    df.groupby("Shipping Mode")["Late_delivery_risk"]
     .mean().mul(100)
+    .sort_values(ascending=False)
 )
 
-st.bar_chart(shipping)
+st.bar_chart(region.head(10))
+
+st.caption("Showing the 10 regions with the highest late delivery risk.")
 
 # Risk distribution
 st.header("📈 Delivery Risk Distribution")
