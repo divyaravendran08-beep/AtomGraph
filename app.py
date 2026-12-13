@@ -1011,6 +1011,10 @@ elif page == "AI Risk Predictor":
             use_container_width=True
         )
 
+    
+    if "prediction_history" not in st.session_state:
+        st.session_state.prediction_history = []
+
     if predict:
 
         input_df = pd.DataFrame(
@@ -1019,15 +1023,20 @@ elif page == "AI Risk Predictor":
         )
 
         prediction = model.predict(input_df)[0]
-
         probabilities = model.predict_proba(input_df)[0]
 
         risk_index = list(model.classes_).index(1)
-
         risk_probability = probabilities[risk_index] * 100
 
-        st.divider()
+        result = {
+            "Prediction": "AT RISK" if prediction == 1 else "LOW RISK",
+            "Risk Probability (%)": round(risk_probability, 2),
+            **input_data
+        }
 
+        st.session_state.prediction_history.append(result)
+
+        st.divider()
         section("AI Prediction Results")
 
         c1, c2 = st.columns(2)
@@ -1044,7 +1053,7 @@ elif page == "AI Risk Predictor":
             kpi(
                 "🤖",
                 "MODEL DECISION",
-                "AT RISK" if prediction == 1 else "LOW RISK",
+                result["Prediction"],
                 "kpi-purple" if prediction == 1 else "kpi-green"
             )
 
@@ -1056,14 +1065,11 @@ elif page == "AI Risk Predictor":
         )
 
         if prediction == 1:
-
             st.error(
                 "⚠️ Late delivery risk detected. "
                 "Review the shipping plan and order conditions."
             )
-
         else:
-
             st.success(
                 "✅ The model predicts no late delivery risk for this order."
             )
@@ -1072,6 +1078,30 @@ elif page == "AI Risk Predictor":
             "This is a machine learning estimate based on the supplied inputs, "
             "not a guarantee of the actual delivery outcome."
         )
+
+    if st.session_state.prediction_history:
+
+        st.divider()
+        section("Prediction History")
+
+        history_df = pd.DataFrame(
+            st.session_state.prediction_history
+        )
+
+        st.dataframe(
+            history_df,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.download_button(
+            "Download Prediction History",
+            data=history_df.to_csv(index=False).encode("utf-8"),
+            file_name="atmo_prediction_history.csv",
+            mime="text/csv",
+            use_container_width=True
+        )
+
 
 
 # =====================================================
