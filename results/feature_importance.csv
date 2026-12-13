@@ -1,0 +1,16 @@
+Feature,Importance
+num__Days for shipment (scheduled),0.07890860773373413
+cat__Shipping Mode_First Class,0.056448639085072715
+cat__Shipping Mode_Standard Class,0.056157223934000106
+num__Order Profit Per Order,0.04938128900197402
+num__Benefit per order,0.04923696875961225
+num__Order Item Total,0.03841465259232377
+num__Sales per customer,0.03839573343703523
+num__Order Item Discount,0.03718984210733803
+num__Order Item Discount Rate,0.032703460008815924
+num__Product Price,0.017323438263871525
+num__Product Category Id,0.017178108629981734
+num__Category Id,0.017066259450165797
+cat__Shipping Mode_Second Class,0.016808013475077405
+num__Order Item Quantity,0.013630856083435179
+cat__Customer Segment_Consumer,0.010434833570393136
