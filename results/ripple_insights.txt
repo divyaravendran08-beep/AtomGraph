@@ -1,0 +1,29 @@
+ATMOGRAPH - SUPPLY CHAIN RIPPLE INSIGHTS
+=============================================
+
+Total shipments analyzed: 180,519
+Overall late delivery risk: 54.83%
+Average delivery delay: 0.57 days
+
+HIGHEST RISK REGION
+Central Africa: 57.96%
+
+HIGHEST RISK PRODUCT CATEGORY
+Golf Bags & Carts: 68.85%
+
+HIGHEST RISK SHIPPING MODE
+First Class: 95.32%
+
+TOP REGIONAL-CATEGORY RISK COMBINATIONS
+North Africa - Accessories: 87.80% risk (41 shipments)
+Central Africa - Electronics: 72.73% risk (33 shipments)
+Southern Europe - DVDs: 71.79% risk (39 shipments)
+Southeast Asia - Hockey: 70.73% risk (41 shipments)
+South America - Boxing & MMA: 70.73% risk (41 shipments)
+
+RECOMMENDATIONS
+- Review operations in the highest-risk regions.
+- Investigate high-risk product categories.
+- Evaluate shipping modes with higher delay risk.
+- Monitor regional and category combinations.
+- Prioritize shipments with severe delivery delays.
