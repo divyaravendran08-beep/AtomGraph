@@ -1,1 +1,13 @@
 models/atmo_model.pkl
+# React dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Python backend environment
+backend/venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pkl
+.env
